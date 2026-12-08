@@ -16,3 +16,7 @@
 
 # Optional developer checkout retained locally after Registry migration.
 /submodule/raylib-lite-engine/
+
+/.venv/
+**/.pytest_cache/
+**/.ruff_cache/

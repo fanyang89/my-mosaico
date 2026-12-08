@@ -1,10 +1,13 @@
 {
-  "mcpServers": {
+  "mcp": {
     "esp-pilot": {
+      "type": "remote",
       "url": "https://mcp.esp-pilot.espressif.com/mcp"
     },
     "esp-component-registry": {
+      "type": "remote",
       "url": "https://components.espressif.com/mcp"
     }
-  }
+  },
+  "$schema": "https://opencode.ai/config.json"
 }

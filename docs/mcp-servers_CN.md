@@ -2,7 +2,7 @@
 
 [English](mcp-servers.md) | [文档索引](README_CN.md)
 
-工作区提供 Codex、Claude Code 和 Cursor 的项目级 MCP 配置。
+工作区提供 Codex、OpenCode、Zed 和 VS Code 的项目级 MCP 配置。
 在客户端中打开工作区根目录（或对应 Git worktree 的根目录），以便发现配置。
 两个服务均使用 Streamable HTTP，无需本地 MCP 进程、ESP-IDF 环境或开发板。
 
@@ -41,28 +41,11 @@ codex mcp get esp-component-registry
 查看连接状态和可用工具，再执行下述只读查询。
 详见 [Codex MCP 文档](https://developers.openai.com/codex/mcp)。
 
-### Claude Code
+### OpenCode / Zed / VS Code
 
-共享配置为 [`.mcp.json`](../.mcp.json)。在工作区根目录启动 Claude Code，
-完成工作区信任和项目 MCP 服务批准提示。检查服务是否被识别：
-
-```sh
-claude mcp list
-claude mcp get esp-pilot
-claude mcp get esp-component-registry
-```
-
-尚未批准的项目服务可能显示为待批准。批准后，这些命令也会检查服务健康状态。
-在会话中使用 `/mcp` 查看状态和工具，再执行下述只读查询。
-详见 [Claude Code 项目级配置](https://code.claude.com/docs/en/mcp#project-scope)。
-
-### Cursor
-
-共享配置为 [`.cursor/mcp.json`](../.cursor/mcp.json)。在 Cursor 中打开工作区根目录，
-完成出现的工作区信任提示，然后进入 Cursor Settings 的 MCP 设置区域。
-确认两个服务均已启用并连接，查看工具列表。修改配置后，如有必要，重启连接或
-重新加载窗口。在 Agent 对话中执行下述只读查询，并按客户端提示批准工具调用。
-详见 [Cursor MCP 文档](https://cursor.com/docs/mcp)。
+- [OpenCode](../opencode.json)
+- [Zed](../.zed/settings.json)
+- [VS Code](../.vscode/mcp.json)
 
 ## 验证实际查询
 

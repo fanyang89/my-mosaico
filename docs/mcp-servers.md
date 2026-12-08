@@ -2,8 +2,7 @@
 
 [简体中文](mcp-servers_CN.md) | [Documentation index](README.md)
 
-This workspace includes project-scoped MCP configuration for Codex, Claude Code
-and Cursor. Open the workspace root (or the root of its Git worktree) in your
+This workspace includes project-scoped MCP configuration for Codex, OpenCode, Zed and VS Code. Open the workspace root (or the root of its Git worktree) in your
 client so it can discover the configuration. The servers use Streamable HTTP;
 no local MCP process, ESP-IDF installation or board is needed.
 
@@ -47,30 +46,11 @@ These commands show configuration, not successful tool calls. In an interactive
 Codex session, use `/mcp` to inspect connection status and available tools, then
 run the read-only checks below. See [Codex MCP documentation](https://developers.openai.com/codex/mcp).
 
-### Claude Code
+### OpenCode / Zed / VS Code
 
-The shared configuration is [`.mcp.json`](../.mcp.json). Start Claude Code at the
-workspace root and complete its workspace trust and project MCP approval prompts.
-Check discovery with:
-
-```sh
-claude mcp list
-claude mcp get esp-pilot
-claude mcp get esp-component-registry
-```
-
-Unapproved project servers can appear as pending approval. After approval, these
-commands also check server health. Use `/mcp` in the session to inspect status and
-tools, then run the read-only checks below. See [Claude Code project scope](https://code.claude.com/docs/en/mcp#project-scope).
-
-### Cursor
-
-The shared configuration is [`.cursor/mcp.json`](../.cursor/mcp.json). Open this
-workspace root in Cursor, complete any workspace trust prompts, and open the MCP
-section of Cursor Settings. Confirm both servers are enabled and connected and
-inspect their tool lists. Restart the connection or reload the window after
-configuration changes if necessary. Run the read-only checks below in Agent chat,
-following the client's tool approval prompts. See [Cursor MCP documentation](https://cursor.com/docs/mcp).
+- [OpenCode](../opencode.json)
+- [Zed](../.zed/settings.json)
+- [VS Code](../.vscode/mcp.json)
 
 ## Verify useful queries
 

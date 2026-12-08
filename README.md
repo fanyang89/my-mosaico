@@ -12,11 +12,12 @@ a Registry component dependency. Applications are created on demand.
 This workspace requires **Python 3.10+** and **Git 2.28+**. Firmware builds use ESP-IDF `master`
 at **`7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`** for `esp32s31`.
 Creation does not require ESP-IDF, a board, BSP or the game engine.
-Use `python3` in the commands below if your system has no `python` command.
+Install uv for Python 3.12. Activate .venv after setup or prefix Python commands with uv run. Keep ESP-IDF separate.
 
 ```sh
 git submodule update --init submodule/esp-mosaico-utils
-python mosaico.py project init my_app
+uv sync --locked
+uv run mosaico.py project init my_app
 ```
 
 This creates `projects/my_app` from the utils-owned Hello World template without
@@ -65,8 +66,7 @@ relative references: move or clone the whole workspace, initialize its pinned
 dependencies and rebuild. Single-application export and old workspace path
 compatibility are outside this layout. See [migration notes](docs/workspace-migration.md).
 
-Shared [Espressif MCP configuration](docs/mcp-servers.md) connects Codex, Claude Code
-and Cursor to ESP Pilot and the ESP Component Registry.
+Shared [Espressif MCP configuration](docs/mcp-servers.md) connects Codex, OpenCode, Zed and VS Code to ESP Pilot and the ESP Component Registry.
 
 Start with the [documentation index](docs/README.md). Agents follow [AGENTS.md](AGENTS.md)
 and the [skill index](.agents/skills/README.md). For ongoing observation,

@@ -1,0 +1,10 @@
+{
+  "context_servers": {
+    "esp-component-registry": {
+      "url": "https://components.espressif.com/mcp"
+    },
+    "esp-pilot": {
+      "url": "https://mcp.esp-pilot.espressif.com/mcp"
+    }
+  }
+}

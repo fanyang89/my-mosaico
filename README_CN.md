@@ -11,11 +11,12 @@ Raylib Lite Engine 通过 Registry 组件依赖接入。
 本工作区要求 **Python 3.10+** 和 **Git 2.28+**。固件构建固定使用 ESP-IDF `master` 的
 **`7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`** 提交，目标为 `esp32s31`。
 创建应用不需要 ESP-IDF、开发板、BSP 或游戏引擎。
-系统没有 `python` 命令时，下文使用 `python3`。
+安装 uv 管理 Python 3.12。初始化后激活 .venv，或给 Python 命令加 uv run 前缀。ESP-IDF 保持独立环境。
 
 ```sh
 git submodule update --init submodule/esp-mosaico-utils
-python mosaico.py project init my_app
+uv sync --locked
+uv run mosaico.py project init my_app
 ```
 
 命令从 utils 维护的 Hello World 模板生成 `projects/my_app`，不修改默认工程，
@@ -60,7 +61,7 @@ IDF 解析引擎运行时组件；`python mosaico.py game prepare` 下载并校�
 初始化固定依赖后重新构建。此布局不提供单应用独立导出或旧工作区路径兼容，
 见[迁移说明](docs/workspace-migration_CN.md)。
 
-共享的 [Espressif MCP 配置](docs/mcp-servers_CN.md) 为 Codex、Claude Code 和 Cursor
+共享的 [Espressif MCP 配置](docs/mcp-servers_CN.md) 为 Codex、OpenCode、Zed 和 VS Code
 接入 ESP Pilot 与 ESP Component Registry。
 
 从[文档索引](docs/README_CN.md)开始。Agent 遵循 [AGENTS.md](AGENTS.md) 和
