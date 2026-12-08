@@ -47,6 +47,18 @@ checks; remote recommendations do not override this repository's workflows.
 
 ## Environment and builds
 
+- On Windows, run unattended commands without opening terminal windows. Reuse
+  the current console or use `Start-Process -WindowStyle Hidden` for background
+  console tools. In Python use `subprocess.CREATE_NO_WINDOW` on Windows when
+  spawning unattended console tools. Apply this to child processes too.
+  Avoid stealing focus. For interactive work, reuse a dedicated terminal when
+  available. Keep requested application and simulator windows visible.
+- Monitor background jobs to completion and check their exit status. Preserve
+  tool-managed logs and evidence in their standard locations. Put additional
+  logs under `artifacts/`. Keep routine output out of the foreground and notify
+  the user on completion, failure, or when input is needed. Respect required
+  permission prompts.
+
 - Use Python **3.10+** and Git **2.28+** for project creation, target **esp32s31**, and ESP-IDF at exactly
   **`7b9cc1ac79f865983f59bb8ff3ff43eb74ff1dbe`**, not the latest `master`.
 - Before ESP-IDF work, verify the actual checkout against the pinned SHA and load
